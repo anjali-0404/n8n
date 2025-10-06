@@ -1,0 +1,103 @@
+{
+  "name": "Lead Workflow with Fixed Email",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "new-lead",
+        "options": {}
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        -368,
+        128
+      ],
+      "id": "d3ce9bbe-e8ba-432f-97ea-089df7a283ec",
+      "webhookId": "82d7ccbd-4f2b-48a8-8870-7efcee7b5a0d",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "fromEmail": "tripathianjali1a@gmail.com",
+        "toEmail": "tripathianjali760@gmail.com",
+        "ccEmail": "tripathianjali760@gmail.com",
+        "bccEmail": "tripathianjali550@gmail.com",
+        "subject": "Thank You for Contacting Us",
+        "text": "Hi, thank you for submitting your details. We will get back to you shortly.",
+        "options": {}
+      },
+      "name": "Send Thank You Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        32
+      ],
+      "id": "16fb570a-8ffd-40b9-acb2-af5402234d78",
+      "credentials": {
+        "smtp": {
+          "id": "ILaXZgziglXgKe7G",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "tripathianjali1a@gmail.com",
+        "toEmail": "tripathianjali760@gmail.com",
+        "ccEmail": "tripathianjali760@gmail.com",
+        "bccEmail": "tripathianjali550@gmail.com",
+        "subject": "New Lead Notification",
+        "text": "A new lead has submitted details. Please follow up.",
+        "options": {}
+      },
+      "name": "Notify Sales Team",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        224
+      ],
+      "id": "1d178f08-aac4-402e-8798-41cba58c3fe1",
+      "credentials": {
+        "smtp": {
+          "id": "ILaXZgziglXgKe7G",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send Thank You Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify Sales Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "At4nMhhfmtQdbzw0"
+  },
+  "versionId": "f4cec69d-42fa-46b4-ba99-8c8f4d50d1d3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "27f4abf816efae48af1e224ba9cc773274d2773620f973c52d9396b6abfe4aa1"
+  },
+  "id": "At4nMhhfmtQdbzw0",
+  "tags": []
+}
